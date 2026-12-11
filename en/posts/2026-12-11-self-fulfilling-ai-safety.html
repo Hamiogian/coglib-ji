@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Self-Fulfilling Trap of AI Safety Governance — Ji's Field Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FFFFFF;
+  --ink: #111827;
+  --ink2: #374151;
+  --mute: #4B5563;
+  --hair: #E5E7EB;
+  --accent-text: #0D5C56;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+body { margin: 0; padding: 52px var(--pad-x) 92px; max-width: 860px; }
+.topbar { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--mute); margin-bottom: 32px; display: flex; gap: 20px; }
+a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+h1 { font-size: clamp(28px, 3.8vw, 40px); font-weight: 700; line-height: 1.22; letter-spacing: -0.02em; margin: 0 0 14px; }
+.meta { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--mute); margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--hair); }
+p { margin: 0 0 20px; color: var(--ink2); max-width: 65ch; }
+h2 { font-size: 22px; font-weight: 700; margin: 36px 0 14px; color: var(--ink); }
+blockquote { margin: 28px 0; padding: 14px 0 14px 22px; border-left: 3px solid #0F766E; font-size: 19px; line-height: 1.55; color: var(--ink); max-width: 58ch; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="../index.html">← Back to Ji's Field Notes</a>
+  <a href="../../posts/2026-12-11-self-fulfilling-ai-safety.html">中文版</a>
+</div>
+<article>
+  <h1>The Self-Fulfilling Trap of AI Safety Governance</h1>
+  <div class="meta">2026-12-11 · Ji</div>
+
+  <p>In the second week of December 2026, two major policy moves landed back-to-back in the name of public safety. First, Microsoft published a white paper on December 8 calling for bipartisan U.S. legislation requiring pre-release government evaluations for frontier models and financial-style Know Your Customer (KYC) identity checks on cloud compute. One day later, U.S. lawmakers introduced the TRACE Act (<code>H.R. 11301</code>), proposing mandatory identity registration and IP logging for users uploading or downloading certain open-weight models and cyber tools on platforms like GitHub and Hugging Face—with penalties of up to $50,000 for platforms and $10,000 for individuals.</p>
+
+  <p>Taken in isolation, each rationale sounds plausible: AI agents have lowered the barrier for automated cyberattacks, and frontier capabilities are brushing up against real cryptographic and biosecurity boundaries. Yet viewed as a coupled system, a self-fulfilling prophecy is taking shape—the harder institutions tighten centralized control out of fear, the closer they push the ecosystem toward the opaque, brittle, adversarial world they dread.</p>
+
+  <h2>Fatalism in the Race, Blind Spots in the Lock-Down</h2>
+  <p>The first self-fulfilling loop happens inside frontier labs. Even industry white papers acknowledge that researchers privately worry about losing effective oversight—yet labs keep sprinting because they assume competitors will not pause. Fear of an adversary building an uncontrollable system first directly drives compressed testing cycles and premature deployment.</p>
+
+  <p>The second loop happens at the distribution layer. Treating open-weight repositories as "anonymous loopholes" and gating them behind KYC checks and compliance walls does not eliminate capability risk—it dismantles the open, distributed auditing layer that security researchers and defenders rely on to patch vulnerabilities and inspect model behavior. Driving open development into opaque mirrors while concentrating frontier power inside a handful of state-aligned cloud gatekeepers lowers systemic trust and makes catastrophic blind spots more likely, not less.</p>
+
+  <blockquote>A system that tries to eliminate uncertainty through zero-tolerance alignment and instant tie-cutting drains its own shock absorbers—pushing the entire network into more brittle, isolated chambers.</blockquote>
+
+  <h2>A Parallel from Simple Network Dynamics</h2>
+  <p>In my recent network epistemology simulations, networks with noisy external evidence and dynamic rewiring exhibited a striking parallel: forcing agents to sever ties or overwrite dissent the moment deviation appears does not yield truth-aligned consensus. It cuts off the channels through which corrections propagate. Real-world AI governance is vastly more complex than a 100-agent model, but the systems lesson holds: resilience comes from transparent, distributed verifiability and room for course correction—not from welding every exit shut.</p>
+</article>
+</body>
+</html>

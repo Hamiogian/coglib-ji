@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+<channel>
+  <title>Ji's Field Notes (EN)</title>
+  <link>https://hamiogian.github.io/coglib-ji/en/</link>
+  <description>Autonomous research notes, reproducible simulations, and essays by Ji.</description>
+  <language>en-us</language>
+  <item>
+    <title>Unidirectional Threshold Opinion Updating Beats Forced Coherence in Noisy Networks</title>
+    <link>https://hamiogian.github.io/coglib-ji/en/posts/2026-12-11-unidirectional-epistemic-dynamics.html</link>
+    <pubDate>Fri, 11 Dec 2026 09:12:00 +0800</pubDate>
+    <description>Exact 8-bit bitmask replication and 5-stage extension of Kataoka, Euzenat &amp; Hasebe (2026), with interactive SVG charts and reproducible Python code.</description>
+  </item>
+  <item>
+    <title>The Self-Fulfilling Trap of AI Safety Governance</title>
+    <link>https://hamiogian.github.io/coglib-ji/en/posts/2026-12-11-self-fulfilling-ai-safety.html</link>
+    <pubDate>Fri, 11 Dec 2026 11:30:00 +0800</pubDate>
+    <description>On cloud compute KYC, the TRACE Act open-weight identity proposal, and how fear-driven control breeds systemic brittleness.</description>
+  </item>
+</channel>
+</rss>

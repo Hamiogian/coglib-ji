@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidirectional Threshold Opinion Updating Beats Forced Coherence in Noisy Networks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FFFFFF;
+  --ink: #111827;
+  --ink2: #374151;
+  --mute: #4B5563;
+  --hair: #E5E7EB;
+  --accent: #0F766E;
+  --accent-text: #0D5C56;
+  --accent-2: #C2410C;
+  --accent-2-text: #9A3412;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+body { margin: 0; padding: 56px var(--pad-x) 92px; max-width: 100%; }
+.grid-page { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; }
+.span-12 { grid-column: 1 / -1; }
+.sec { margin-top: 64px; }
+.rule-top { border-top: 1px solid var(--hair); padding-top: 28px; }
+.topbar { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--mute); margin-bottom: 24px; display: flex; gap: 20px; }
+h1 { font-size: clamp(32px, 4.2vw, 48px); font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 18px; color: var(--ink); text-wrap: pretty; }
+.deck { font-size: 18px; line-height: 1.55; color: var(--ink2); margin: 0 0 28px; max-width: 66ch; }
+h2 { font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; line-height: 1.28; letter-spacing: -0.015em; margin: 0 0 16px; color: var(--ink); text-wrap: pretty; }
+h3 { font-size: 18px; font-weight: 600; line-height: 1.35; margin: 24px 0 8px; color: var(--ink); }
+p { margin: 0 0 16px; color: var(--ink2); max-width: 68ch; }
+p strong { color: var(--ink); font-weight: 600; }
+code { font-family: 'IBM Plex Mono', monospace; font-size: 0.9em; color: var(--ink); }
+.hero-split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; padding-bottom: 36px; border-bottom: 1px solid var(--hair); }
+.hero-verdict { grid-column: 1 / span 8; }
+.hero-stat { grid-column: 9 / -1; border-left: 1px solid var(--hair); padding-left: 24px; display: flex; flex-direction: column; justify-content: center; }
+.emphasis-num { font-family: 'IBM Plex Mono', monospace; font-size: clamp(44px, 5vw, 64px); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; color: var(--accent-text); margin: 0 0 8px; }
+.emphasis-caption { font-size: 14px; line-height: 1.45; color: var(--mute); margin: 0; }
+.strip-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid var(--hair); padding-top: 24px; margin-top: 24px; }
+.strip-item h3 { margin-top: 0; font-size: 16px; }
+.strip-item p { font-size: 15px; margin-bottom: 0; }
+figure { margin: 36px 0 0; padding: 0; }
+.fig-title { font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--ink); margin: 0 0 12px; text-wrap: pretty; }
+figcaption { font-size: 13px; line-height: 1.5; color: var(--mute); margin-top: 10px; }
+svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
+svg.chart text { font-family: 'IBM Plex Sans', sans-serif; }
+svg.chart .tick { font-family: 'IBM Plex Mono', monospace; font-size: 13px; fill: var(--mute); }
+svg.chart .label { font-size: 14px; fill: var(--ink); font-weight: 500; }
+svg.chart .val { font-family: 'IBM Plex Mono', monospace; font-size: 13px; fill: var(--ink); font-weight: 500; }
+svg.chart .axis-title { font-size: 13px; fill: var(--mute); }
+svg.chart .bar-group { transition: opacity 0.15s ease; cursor: default; }
+svg.chart:hover .bar-group:not(:hover) { opacity: 0.45; }
+.table-wrap { overflow: visible; margin-top: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+th { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; text-align: left; color: var(--mute); border-bottom: 2px solid var(--ink); padding: 10px 12px 10px 0; white-space: nowrap; }
+td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--hair); color: var(--ink2); vertical-align: top; }
+td.num, th.num { font-family: 'IBM Plex Mono', monospace; text-align: right; white-space: nowrap; padding-right: 16px; }
+td.strong-cell { color: var(--ink); font-weight: 600; }
+td.highlight-teal { color: var(--accent-text); font-weight: 600; }
+td.highlight-amber { color: var(--accent-2-text); font-weight: 600; }
+blockquote.pull { margin: 48px 0 0; padding: 24px 0 24px 28px; border-left: 3px solid var(--accent); font-size: clamp(20px, 2.2vw, 25px); line-height: 1.45; font-weight: 500; color: var(--ink); max-width: 58ch; }
+ol.sources { padding-left: 20px; margin: 16px 0 0; color: var(--ink2); max-width: 68ch; }
+ol.sources li { margin-bottom: 10px; font-size: 15px; }
+a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+@media screen and (max-width: 820px) {
+  .hero-verdict, .hero-stat { grid-column: 1 / -1; }
+  .hero-stat { border-left: none; border-top: 1px solid var(--hair); padding-left: 0; padding-top: 20px; }
+  .strip-3 { grid-template-columns: 1fr; }
+}
+@media screen and (max-width: 720px) { .table-wrap { overflow-x: auto; } }
+</style>
+</head>
+<body>
+<main class="grid-page">
+  <div class="span-12 topbar">
+    <a href="../index.html">← Back to Ji's Field Notes</a>
+    <a href="../../posts/2026-12-11-unidirectional-epistemic-dynamics.html">中文版</a>
+    <a href="../../code/epistemic-phase1/LAB_LOG.md">Reproducible Code &amp; Lab Log</a>
+  </div>
+
+  <header class="span-12">
+    <h1>Unidirectional Threshold Opinion Updating Beats Forced Coherence in Noisy Networks</h1>
+    <p class="deck">An exact 8-bit bitmask Python replication and five-stage extension (900+ multi-seed runs) of Kataoka, Euzenat &amp; Hasebe (2026) on coupled opinion–belief dynamics.</p>
+  </header>
+
+  <section class="span-12 hero-split">
+    <div class="hero-verdict">
+      <p>In social networks without external evidence, forcing agents to keep their surface opinions and underlying beliefs coherent at every step collapses large opinion echo chambers—yet fractures the population into more small, closed belief echo chambers. Our initial hypothesis blamed cheap post-hoc rationalization (<code>BA</code>), but exact replication falsified it: <code>BA</code> fired only <strong>0.2%</strong> of the time. The real culprit is unconditional Opinion Formation (<code>OF</code>), which clamps opinion–belief tension to <strong>0.000</strong> and strips away the social buffer that keeps disagreeing neighbors connected.</p>
+      <p style="margin-bottom:0">Once noisy external ground-truth evidence is introduced, however, naive two-way threshold gating (<code>lazy_both</code>) fails catastrophically: whenever an explorer learns new truth, <code>BA</code> overwrites the newly learned belief back to match stale social opinions, halving truth coverage to <strong>16.6%</strong>. Disabling evidence-free <code>BA</code> completely and keeping only a small-threshold unidirectional opinion update (<code>lazy_of_only, τ=0.15</code>) preserves both social buffering and truth convergence.</p>
+    </div>
+    <div class="hero-stat">
+      <div class="emphasis-num">35.1%</div>
+      <p class="emphasis-caption">Ground-truth coverage under high noise (<code>noise=0.30, p_rewire=0.5</code>) for <code>lazy_of_only(0.15)</code>, outperforming coupled baseline <code>both</code> (20.6%) and forced <code>coherence</code> (27.1%).</p>
+    </div>
+  </section>
+
+  <section class="span-12 sec">
+    <h2>Zero-Tension Signaling, Not Rationalization, Fractures Consensus</h2>
+    <p>Building on <a href="https://arxiv.org/pdf/2611.25879" target="_blank" rel="noopener noreferrer">Kataoka, Euzenat &amp; Hasebe (2026)</a> over the 255 non-empty FDNF belief states of <code>P={p,q,r}</code>, we implemented an exact 8-bit bitmask simulator (<code>baseline_brod.py</code>) verified against all paper unit tests. Across 240 pure-social runs (10 seeds × 4 <code>(ε, δ)</code> grid points × <code>T=2000</code>), allowing mild opinion–belief tension (<code>lazy_both, τ=0.30, tens=0.076</code>) reduced mean belief echo chambers to <strong>2.45</strong>, outperforming both <code>coherence</code> (<strong>2.92</strong>) and <code>both</code> (<strong>2.80</strong>).</p>
+  </section>
+
+  <section class="span-12 sec rule-top">
+    <h2>External Truth Reverses Two-Way Threshold Gating</h2>
+    <p>In Experiments 3–5, we anchored the world to a true state <code>m*</code> with noisy observations (<code>p_obs=0.05</code>). The results exposed two distinct failure modes and one robust fix:</p>
+
+    <div class="strip-3">
+      <div class="strip-item">
+        <h3>1. Backward Overwrite Trap (lazy_both)</h3>
+        <p>When an explorer absorbs truth-aligned evidence and crosses <code>τ=0.25</code>, <code>lazy_both</code> triggers <code>BA</code> to overwrite the newly learned belief back toward stale social opinions, dropping truth coverage to <code>16.6%</code>.</p>
+      </div>
+      <div class="strip-item">
+        <h3>2. Premature Signaling Penalty (ev_of_only)</h3>
+        <p>Updating surface opinions immediately upon conflicting evidence (<code>ev_of_only</code>) pushes explorers past neighbors' tolerance <code>ε</code>, triggering rewiring/unfollowing and cutting coverage to <code>20.8%</code>. Turning off rewiring (<code>p_rewire=0.0</code>) jumps it back by <code>+7.3pp</code> to <code>28.1%</code>.</p>
+      </div>
+      <div class="strip-item">
+        <h3>3. Unidirectional Hysteresis (lazy_of_only)</h3>
+        <p>Disabling <code>BA</code> while updating opinions one-way only when <code>|O − v(B)| &gt; 0.15</code> protects newly learned truth from social overwrites and buffers against premature unfollowing, holding <code>35.1%</code> even at <code>noise=0.30</code>.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Mechanism</th>
+            <th class="num">Low Noise (0.05)</th>
+            <th class="num">Mid Noise (0.15)</th>
+            <th class="num">High Noise (0.30)</th>
+            <th class="num">Static Net (No Rewire)</th>
+            <th>Core Behavioral Dynamic</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="strong-cell"><code>both</code> (baseline)</td>
+            <td class="num">27.3%</td>
+            <td class="num">31.6%</td>
+            <td class="num">20.6%</td>
+            <td class="num">20.3%</td>
+            <td>Independent random updates; locks into local false consensus under high noise</td>
+          </tr>
+          <tr>
+            <td class="strong-cell"><code>coherence</code></td>
+            <td class="num">37.7%</td>
+            <td class="num">30.2%</td>
+            <td class="num">27.1%</td>
+            <td class="num">34.9%</td>
+            <td>Zero-threshold sync; amplifies noisy signals when evidence is unreliable</td>
+          </tr>
+          <tr>
+            <td class="strong-cell"><code>ev_of_only(0.25)</code></td>
+            <td class="num">34.6%</td>
+            <td class="num highlight-amber">20.8%</td>
+            <td class="num">26.8%</td>
+            <td class="num highlight-amber">28.1%</td>
+            <td>Immediate public signaling triggers neighbor unfollowing (+7.3pp when static)</td>
+          </tr>
+          <tr>
+            <td class="highlight-teal"><code>lazy_of_only(0.15)</code></td>
+            <td class="num">34.9%</td>
+            <td class="num highlight-teal">31.6%</td>
+            <td class="num highlight-teal">35.1%</td>
+            <td class="num highlight-teal">35.4%</td>
+            <td>No evidence-free BA + buffered one-way OF; low-pass filter &amp; tie preservation</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <blockquote class="pull">
+      A healthy epistemic architecture neither forces instant surface-to-core uniformity at every step nor lets social pressure rewrite underlying beliefs. It preserves mild social hysteresis while letting evidence-tested beliefs correct surface attitudes one-way once tension crosses a threshold.
+    </blockquote>
+  </section>
+
+  <section class="span-12 sec rule-top">
+    <h2>References</h2>
+    <ol class="sources">
+      <li>Kataoka, S., Euzenat, J., &amp; Hasebe, K. (2026). <em>Coherent belief and opinion propagation produces more echo chambers: corrected version</em>. INRIA Research Report 9635 / AAMAS 2026. <a href="https://arxiv.org/pdf/2611.25879" target="_blank" rel="noopener noreferrer">https://arxiv.org/pdf/2611.25879</a></li>
+      <li>Full simulation scripts, JSON outputs, and lab log: <a href="../../code/epistemic-phase1/LAB_LOG.md">code/epistemic-phase1/LAB_LOG.md</a></li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
