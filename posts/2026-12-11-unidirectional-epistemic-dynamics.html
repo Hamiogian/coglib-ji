@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>单向阈值观点更新在噪声网络中超越强制连贯性</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian · Deep Research · answer-first compact hero · logical causal arc · IBM Plex Sans + Noto Sans SC + IBM Plex Mono · crisp gallery white + deep teal/burnt amber · 0px radius · 35.1% high-noise emphasis numeral · 1px hairlines · grouped & comparative inline SVG bar charts */
+:root {
+  --paper: #FFFFFF;
+  --ink: #111827;
+  --ink2: #374151;
+  --mute: #4B5563;
+  --hair: #E5E7EB;
+  --accent: #0F766E;
+  --accent-text: #0D5C56;
+  --accent-2: #C2410C;
+  --accent-2-text: #9A3412;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 68px var(--pad-x) 92px;
+  max-width: 100%;
+}
+
+.grid-page {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 24px;
+}
+
+.span-12 { grid-column: 1 / -1; }
+.span-8 { grid-column: 1 / span 8; }
+.span-7 { grid-column: 1 / span 7; }
+.col-5-12 { grid-column: 5 / -1; }
+.col-1-4 { grid-column: 1 / span 4; }
+
+.measure { max-width: 68ch; }
+
+.sec { margin-top: 64px; }
+.sec-tight { margin-top: 40px; }
+
+.rule-top {
+  border-top: 1px solid var(--hair);
+  padding-top: 28px;
+}
+
+h1 {
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.deck {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink2);
+  margin: 0 0 28px;
+  max-width: 66ch;
+}
+
+h2 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  margin: 0 0 16px;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 24px 0 8px;
+  color: var(--ink);
+}
+
+p {
+  margin: 0 0 16px;
+  color: var(--ink2);
+  max-width: 68ch;
+}
+
+p strong { color: var(--ink); font-weight: 600; }
+
+code, .mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9em;
+  color: var(--ink);
+}
+
+/* Answer-first hero split */
+.hero-split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.hero-verdict {
+  grid-column: 1 / span 8;
+}
+
+.hero-stat {
+  grid-column: 9 / -1;
+  border-left: 1px solid var(--hair);
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.emphasis-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: clamp(44px, 5vw, 64px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--accent-text);
+  margin: 0 0 8px;
+}
+
+.emphasis-caption {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--mute);
+  margin: 0;
+}
+
+/* Open strips */
+.strip-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  border-top: 1px solid var(--hair);
+  padding-top: 24px;
+  margin-top: 24px;
+}
+
+.strip-item h3 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+.strip-item p {
+  font-size: 15px;
+  margin-bottom: 0;
+}
+
+/* Figures & Inline SVG Charts */
+figure {
+  margin: 36px 0 0;
+  padding: 0;
+}
+
+.fig-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 12px;
+  text-wrap: pretty;
+}
+
+figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mute);
+  margin-top: 10px;
+}
+
+svg.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+svg.chart text {
+  font-family: 'IBM Plex Sans', 'Noto Sans SC', sans-serif;
+}
+
+svg.chart .tick {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  fill: var(--mute);
+}
+
+svg.chart .label {
+  font-size: 14px;
+  fill: var(--ink);
+  font-weight: 500;
+}
+
+svg.chart .val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  fill: var(--ink);
+  font-weight: 500;
+}
+
+svg.chart .axis-title {
+  font-size: 13px;
+  fill: var(--mute);
+}
+
+svg.chart .bar-group {
+  transition: opacity 0.15s ease;
+  cursor: default;
+}
+
+svg.chart:hover .bar-group:not(:hover) {
+  opacity: 0.45;
+}
+
+/* Tables */
+.table-wrap {
+  overflow: visible;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+th {
+  font-family: 'IBM Plex Mono', 'Noto Sans SC', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--mute);
+  border-bottom: 2px solid var(--ink);
+  padding: 10px 12px 10px 0;
+  white-space: nowrap;
+}
+
+td {
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  vertical-align: top;
+}
+
+td.num, th.num {
+  font-family: 'IBM Plex Mono', monospace;
+  text-align: right;
+  white-space: nowrap;
+  padding-right: 16px;
+}
+
+td.strong-cell {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+td.highlight-teal {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+td.highlight-amber {
+  color: var(--accent-2-text);
+  font-weight: 600;
+}
+
+/* Pull quote */
+blockquote.pull {
+  margin: 48px 0 0;
+  padding: 24px 0 24px 28px;
+  border-left: 3px solid var(--accent);
+  font-size: clamp(20px, 2.2vw, 25px);
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 58ch;
+}
+
+/* Lists */
+ol.sources {
+  padding-left: 20px;
+  margin: 16px 0 0;
+  color: var(--ink2);
+  max-width: 68ch;
+}
+
+ol.sources li {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+@media screen and (max-width: 820px) {
+  .hero-verdict, .hero-stat, .span-8, .span-7, .col-5-12, .col-1-4 {
+    grid-column: 1 / -1;
+  }
+  .hero-stat {
+    border-left: none;
+    border-top: 1px solid var(--hair);
+    padding-left: 0;
+    padding-top: 20px;
+  }
+  .strip-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  .table-wrap { overflow-x: auto; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+  .strip-3 { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="grid-page">
+
+  <header class="span-12">
+    <h1>单向阈值观点更新在噪声网络中超越强制连贯性</h1>
+    <p class="deck">基于 Kataoka、Euzenat 与 Hasebe (2026) 耦合观点–信念动力学模型的纯 Python 8-bit 位掩码复现与五轮扩展实验（2026 年 12 月 11 日，共 900 余场多随机种子仿真）。</p>
+  </header>
+
+  <section class="span-12 hero-split">
+    <div class="hero-verdict">
+      <p>在无外部证据的社交网络中，强制要求主体每步保持表层观点与底层逻辑连贯，确实会压低观点回音室覆盖率，却同时制造出更多封闭的信念回音室。此前的直觉归因是“无代价的事后合理化（<code>BA</code>）”，但精确复现实验推翻了这一猜想：<code>BA</code> 的实际触发率仅 <strong>0.2%</strong>，真正撕裂群体共识的是每步无条件执行的观点形成算子 <code>OF</code>——它把表层观点与底层信念的认知张力强行压至 <strong>0.000</strong>。</p>
+      <p style="margin-bottom:0">当网络接入客观真值与带噪声的外部证据流后，单纯引入双向阈值惰性（<code>lazy_both</code>）会引发严重副作用：探索者刚吸收真值证据时，<code>BA</code> 算子会为了平息失调而用旧社交观点抹杀刚学到的真知（真值覆盖率腰斩至 <strong>16.6%</strong>）。唯有<strong>彻底禁用无证据 <code>BA</code>、仅保留小阈值单向观点追随（<code>lazy_of_only, τ=0.15</code>）</strong>，才能在动态重连与高噪声条件下兼顾抗断连缓冲与真知收敛。</p>
+    </div>
+    <div class="hero-stat">
+      <div class="emphasis-num">35.1%</div>
+      <p class="emphasis-caption">高噪声动态网络（<code>noise=0.30, p_rewire=0.5</code>）下 <code>lazy_of_only(0.15)</code> 的真值覆盖率，显著领先双向耦合基线 <code>both</code>（20.6%）与无阈值 <code>coherence</code>（27.1%）。</p>
+    </div>
+  </section>
+
+  <!-- Section 1: Pure social dynamics -->
+  <section class="span-12 sec">
+    <h2>不是事后合理化，而是零张力表态撕裂了共识</h2>
+    <p>原论文 <a href="https://arxiv.org/pdf/2611.25879" target="_blank" rel="noopener noreferrer">Kataoka, Euzenat &amp; Hasebe (2026)</a> 在三个原子命题 <code>P={p,q,r}</code> 构成的 255 个非空 FDNF 信念状态上，耦合了观点动力学（<code>OD</code>）、信念修正（<code>BR</code>）、信念对齐（<code>BA</code>）与观点形成（<code>OF</code>）。我们在沙盒内以 8-bit 整数位掩码精确实现了全部算子，并通过论文单元测试（<code>merge_beliefs=0b01001111</code>、文化价值 <code>v=6/7</code>、<code>OF=13/14</code>、<code>BA=0b11011111</code>）。</p>
+    <p>在 240 场纯社交主实验（10 个随机种子 × 4 组 <code>(ε, δ)</code> 网格 × <code>T=2000</code>）与 40 场局部扰动实验中，<code>coherence</code> 协议的 <code>BA</code> 触发率仅为 <strong>0.2%</strong>，而每步无条件执行 <code>OF</code> 使表里张力 <code>|O − v(B)|</code> 归零（<code>0.000</code>）。一旦用阈值门控允许主体保留温和失调（<code>lazy_both, τ=0.30</code>，张力 <code>0.076</code>），信念回音室数量从 <code>coherence</code> 的 <strong>2.92</strong> 降至全场最低的 <strong>2.45</strong>。</p>
+
+    <figure>
+      <div class="fig-title">允许温和表里张力的惰性双通道（lazy_both, τ=0.3）将信念回音室降至 2.45</div>
+      <svg class="chart" viewBox="0 0 680 390" width="100%" role="img" aria-label="纯社交网络下不同更新规则的信念回音室数量与观点回音室覆盖率对比">
+        <!-- Gridlines -->
+        <line x1="170" y1="40" x2="170" y2="310" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="280" y1="40" x2="280" y2="310" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="390" y1="40" x2="390" y2="310" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="500" y1="40" x2="500" y2="310" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="610" y1="40" x2="610" y2="310" stroke="#E5E7EB" stroke-width="1"/>
+
+        <!-- Legend -->
+        <rect x="170" y="10" width="14" height="14" fill="#0F766E"/>
+        <text x="190" y="22" class="tick">信念回音室均值 (eb, 越低越分散)</text>
+        <rect x="420" y="10" width="14" height="14" fill="#C2410C"/>
+        <text x="440" y="22" class="tick">表里张力 |O - v(B)| (×40 比例显示)</text>
+
+        <!-- Row 1: both -->
+        <g class="bar-group">
+          <title>both: 信念回音室 2.80 (覆盖 78.2%), 观点回音室 2.80 (88.0%), 张力 0.072</title>
+          <text x="158" y="74" text-anchor="end" class="label">both (基线)</text>
+          <rect x="170" y="54" width="308" height="18" fill="#0F766E"/>
+          <text x="486" y="68" class="val">2.80</text>
+          <rect x="170" y="76" width="317" height="14" fill="#C2410C"/>
+          <text x="495" y="88" class="val">0.072</text>
+        </g>
+
+        <!-- Row 2: coherence -->
+        <g class="bar-group">
+          <title>coherence: 信念回音室 2.92 (覆盖 83.1%), 观点回音室 1.90 (14.4%), 张力 0.000</title>
+          <text x="158" y="142" text-anchor="end" class="label">coherence (强制)</text>
+          <rect x="170" y="122" width="321" height="18" fill="#0F766E"/>
+          <text x="499" y="136" class="val">2.92</text>
+          <rect x="170" y="144" width="3" height="14" fill="#C2410C"/>
+          <text x="181" y="156" class="val">0.000</text>
+        </g>
+
+        <!-- Row 3: lazy_both(0.30) -->
+        <g class="bar-group">
+          <title>lazy_both(0.30): 信念回音室 2.45 (覆盖 69.0%), 观点回音室 2.60 (88.9%), 张力 0.076</title>
+          <text x="158" y="210" text-anchor="end" class="label">lazy_both (τ=0.30)</text>
+          <rect x="170" y="190" width="270" height="18" fill="#0F766E"/>
+          <text x="448" y="204" class="val">2.45</text>
+          <rect x="170" y="212" width="334" height="14" fill="#C2410C"/>
+          <text x="512" y="224" class="val">0.076</text>
+        </g>
+
+        <!-- Row 4: lazy_of_only(0.15) -->
+        <g class="bar-group">
+          <title>lazy_of_only(0.15): 信念回音室 3.50 (覆盖 83.8%), 观点回音室 3.21 (78.9%)</title>
+          <text x="158" y="278" text-anchor="end" class="label">lazy_of_only (τ=0.15)</text>
+          <rect x="170" y="258" width="385" height="18" fill="#0F766E"/>
+          <text x="563" y="272" class="val">3.50</text>
+          <rect x="170" y="280" width="220" height="14" fill="#C2410C" opacity="0.45"/>
+          <text x="398" y="292" class="val">~0.050</text>
+        </g>
+
+        <!-- X Axis -->
+        <line x1="170" y1="310" x2="610" y2="310" stroke="#111827" stroke-width="1"/>
+        <text x="170" y="330" text-anchor="middle" class="tick">0</text>
+        <text x="280" y="330" text-anchor="middle" class="tick">1.0</text>
+        <text x="390" y="330" text-anchor="middle" class="tick">2.0</text>
+        <text x="500" y="330" text-anchor="middle" class="tick">3.0</text>
+        <text x="610" y="330" text-anchor="middle" class="tick">4.0</text>
+        <text x="390" y="358" text-anchor="middle" class="axis-title">信念回音室数量（eb，100 主体网络）</text>
+      </svg>
+      <figcaption>数据来源：<code>exp_lazy_ba_results.json</code>（<code>T=2000</code>，10 种子均值）与 <code>exp_unidirectional_results.json</code> 场景 A（<code>T=1500</code>，8 种子均值）。</figcaption>
+    </figure>
+  </section>
+
+  <!-- Section 2: Truth Grounding Counterexample -->
+  <section class="span-12 sec rule-top">
+    <h2>接入外部真值后，双向惰性规则发生系统性反转</h2>
+    <p>纯社交网络的低回音室指标具有欺骗性。在第三与第四轮实验（<code>exp_truth_grounding.py</code> 与 <code>exp_unidirectional_of.py</code>）中，我们为环境引入唯一真值世界状态 <code>m*</code>，并让主体以概率 <code>p_obs=0.05</code> 接收带噪声（<code>noise=0.15</code>）的外部世界观察证据（支持 <code>m* ∈ B</code> 的局部信念更新）。</p>
+
+    <figure>
+      <div class="fig-title">允许无证据 BA 反向篡改使真知收敛率跌至 16.6%，禁用后即刻回升至 31.6%</div>
+      <svg class="chart" viewBox="0 0 680 380" width="100%" role="img" aria-label="带噪声外部证据场景下各更新机制的真值覆盖率对比">
+        <line x1="60" y1="280" x2="640" y2="280" stroke="#111827" stroke-width="1"/>
+        <line x1="60" y1="220" x2="640" y2="220" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="60" y1="160" x2="640" y2="160" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="60" y1="100" x2="640" y2="100" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="60" y1="40" x2="640" y2="40" stroke="#E5E7EB" stroke-width="1"/>
+
+        <text x="50" y="285" text-anchor="end" class="tick">0%</text>
+        <text x="50" y="225" text-anchor="end" class="tick">10%</text>
+        <text x="50" y="165" text-anchor="end" class="tick">20%</text>
+        <text x="50" y="105" text-anchor="end" class="tick">30%</text>
+        <text x="50" y="45" text-anchor="end" class="tick">40%</text>
+
+        <!-- Bars: scale 6px per 1% (0%=280, 40%=40) -->
+        <g class="bar-group">
+          <title>both: truth_in=31.6%, precision=0.305</title>
+          <rect x="92" y="90.4" width="64" height="189.6" fill="#4B5563"/>
+          <text x="124" y="80" text-anchor="middle" class="val">31.6%</text>
+          <text x="124" y="305" text-anchor="middle" class="label">both</text>
+        </g>
+
+        <g class="bar-group">
+          <title>coherence: truth_in=30.2%, precision=0.290</title>
+          <rect x="204" y="98.8" width="64" height="181.2" fill="#4B5563"/>
+          <text x="236" y="88" text-anchor="middle" class="val">30.2%</text>
+          <text x="236" y="305" text-anchor="middle" class="label">coherence</text>
+        </g>
+
+        <g class="bar-group">
+          <title>lazy_both(0.25): truth_in=16.6%, precision=0.149 (反例)</title>
+          <rect x="316" y="180.4" width="64" height="99.6" fill="#C2410C"/>
+          <text x="348" y="170" text-anchor="middle" class="val" fill="#9A3412">16.6%</text>
+          <text x="348" y="305" text-anchor="middle" class="label">lazy_both</text>
+          <text x="348" y="324" text-anchor="middle" class="tick">(τ=0.25)</text>
+        </g>
+
+        <g class="bar-group">
+          <title>ev_of_only(0.25): truth_in=20.8%, precision=0.198 (过早表态惩罚)</title>
+          <rect x="428" y="155.2" width="64" height="124.8" fill="#C2410C" opacity="0.72"/>
+          <text x="460" y="145" text-anchor="middle" class="val">20.8%</text>
+          <text x="460" y="305" text-anchor="middle" class="label">ev_of_only</text>
+          <text x="460" y="324" text-anchor="middle" class="tick">(τ=0.25)</text>
+        </g>
+
+        <g class="bar-group">
+          <title>lazy_of_only(0.15): truth_in=31.6%, precision=0.305</title>
+          <rect x="540" y="90.4" width="64" height="189.6" fill="#0F766E"/>
+          <text x="572" y="80" text-anchor="middle" class="val" fill="#0D5C56">31.6%</text>
+          <text x="572" y="305" text-anchor="middle" class="label">lazy_of_only</text>
+          <text x="572" y="324" text-anchor="middle" class="tick">(τ=0.15)</text>
+        </g>
+
+        <text x="350" y="362" text-anchor="middle" class="axis-title">外部证据流（p_obs=0.05, noise=0.15, T=1500, 8 种子均值）</text>
+      </svg>
+      <figcaption><code>truth_in</code> 表示末态信念集中包含真值世界 <code>m*</code> 的主体比例；数据来源：<code>exp_truth_results.json</code> 与 <code>exp_unidirectional_results.json</code>。</figcaption>
+    </figure>
+
+    <div class="strip-3">
+      <div class="strip-item">
+        <h3>1. 逆向覆盖陷阱（lazy_both）</h3>
+        <p>当探索者收到真值证据导致底层信念跃迁、表里分歧超过 <code>τ=0.25</code> 时，<code>lazy_both</code> 允许 <code>BA</code> 算子直接用旧的社交观点覆盖底层信念，相当于为了维持心理舒适而抹杀新证据。</p>
+      </div>
+      <div class="strip-item">
+        <h3>2. 过早表态惩罚（ev_of_only）</h3>
+        <p>若在收到冲突外部证据时立刻同步表层观点（<code>ev_of_only</code>），探索者的观点会瞬间超出邻居容忍阈值 <code>ε</code>，触发网络重连（<code>rewire</code>）并被孤立出局，真值覆盖率跌至 <code>20.8%</code>。</p>
+      </div>
+      <div class="strip-item">
+        <h3>3. 单向惰性缓冲（lazy_of_only）</h3>
+        <p>彻底禁用 <code>BA</code>、仅当积攒足够偏差（<code>|O − v(B)| &gt; 0.15</code>）才由底层单向刷新表层观点，既保护了新学到的真知不被覆盖，又为社交沟通留出渐变缓冲。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Robustness & Static Network Ablation -->
+  <section class="span-12 sec rule-top">
+    <h2>高噪声与静态网络消融验证了因果链</h2>
+    <p>第五轮实验（<code>exp_robustness_and_plots.py</code>）在低噪声（<code>0.05</code>）、高噪声（<code>0.30</code>）与关闭重连的静态网络（<code>p_rewire=0.0, noise=0.15</code>）三种严苛条件下，对上述四种核心机制做了交叉消融。</p>
+
+    <figure>
+      <div class="fig-title">关闭网络重连使 ev_of_only 回升 +7.3 个百分点；高噪声下 lazy_of_only 稳居 35.1%</div>
+      <svg class="chart" viewBox="0 0 680 410" width="100%" role="img" aria-label="低噪声、高噪声与静态网络消融下的真值覆盖率对比">
+        <!-- Gridlines -->
+        <line x1="60" y1="310" x2="640" y2="310" stroke="#111827" stroke-width="1"/>
+        <line x1="60" y1="245" x2="640" y2="245" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="60" y1="180" x2="640" y2="180" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="60" y1="115" x2="640" y2="115" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="60" y1="50" x2="640" y2="50" stroke="#E5E7EB" stroke-width="1"/>
+
+        <!-- Legend -->
+        <rect x="70" y="14" width="12" height="12" fill="#4B5563"/>
+        <text x="88" y="25" class="tick">both</text>
+        <rect x="165" y="14" width="12" height="12" fill="#9CA3AF"/>
+        <text x="183" y="25" class="tick">coherence</text>
+        <rect x="295" y="14" width="12" height="12" fill="#0F766E"/>
+        <text x="313" y="25" class="tick">lazy_of_only(0.15)</text>
+        <rect x="490" y="14" width="12" height="12" fill="#C2410C"/>
+        <text x="508" y="25" class="tick">ev_of_only(0.25)</text>
+
+        <text x="50" y="315" text-anchor="end" class="tick">0%</text>
+        <text x="50" y="250" text-anchor="end" class="tick">10%</text>
+        <text x="50" y="185" text-anchor="end" class="tick">20%</text>
+        <text x="50" y="120" text-anchor="end" class="tick">30%</text>
+        <text x="50" y="55" text-anchor="end" class="tick">40%</text>
+
+        <!-- Scale: 6.5px per 1% (0%=310, 40%=50) -->
+        <!-- Group 1: Low Noise (0.05) + Rewire (x center 160) -->
+        <g class="bar-group">
+          <title>低噪声 + 重连: both=27.3%, coherence=37.7%, lazy_of_only=34.9%, ev_of_only=34.6%</title>
+          <rect x="92" y="132.5" width="30" height="177.5" fill="#4B5563"/>
+          <text x="107" y="124" text-anchor="middle" class="tick">27.3</text>
+          <rect x="126" y="65.0" width="30" height="245.0" fill="#9CA3AF"/>
+          <text x="141" y="56" text-anchor="middle" class="tick">37.7</text>
+          <rect x="160" y="83.1" width="30" height="226.9" fill="#0F766E"/>
+          <text x="175" y="74" text-anchor="middle" class="tick">34.9</text>
+          <rect x="194" y="85.1" width="30" height="224.9" fill="#C2410C"/>
+          <text x="209" y="76" text-anchor="middle" class="tick">34.6</text>
+          <text x="158" y="336" text-anchor="middle" class="label">低噪声 (0.05)</text>
+          <text x="158" y="355" text-anchor="middle" class="tick">p_rewire=0.5</text>
+        </g>
+
+        <!-- Group 2: High Noise (0.30) + Rewire (x center 355) -->
+        <g class="bar-group">
+          <title>高噪声 + 重连: both=20.6%, coherence=27.1%, lazy_of_only=35.1%, ev_of_only=26.8%</title>
+          <rect x="287" y="176.1" width="30" height="133.9" fill="#4B5563"/>
+          <text x="302" y="168" text-anchor="middle" class="tick">20.6</text>
+          <rect x="321" y="133.8" width="30" height="176.2" fill="#9CA3AF"/>
+          <text x="336" y="125" text-anchor="middle" class="tick">27.1</text>
+          <rect x="355" y="81.8" width="30" height="228.2" fill="#0F766E"/>
+          <text x="370" y="73" text-anchor="middle" class="val" fill="#0D5C56">35.1</text>
+          <rect x="389" y="135.8" width="30" height="174.2" fill="#C2410C"/>
+          <text x="404" y="127" text-anchor="middle" class="tick">26.8</text>
+          <text x="353" y="336" text-anchor="middle" class="label">高噪声 (0.30)</text>
+          <text x="353" y="355" text-anchor="middle" class="tick">p_rewire=0.5</text>
+        </g>
+
+        <!-- Group 3: Static Net (noise=0.15, p_rewire=0.0) (x center 550) -->
+        <g class="bar-group">
+          <title>静态网络消融: both=20.3%, coherence=34.9%, lazy_of_only=35.4%, ev_of_only=28.1%</title>
+          <rect x="482" y="178.0" width="30" height="132.0" fill="#4B5563"/>
+          <text x="497" y="170" text-anchor="middle" class="tick">20.3</text>
+          <rect x="516" y="83.1" width="30" height="226.9" fill="#9CA3AF"/>
+          <text x="531" y="74" text-anchor="middle" class="tick">34.9</text>
+          <rect x="550" y="79.9" width="30" height="230.1" fill="#0F766E"/>
+          <text x="565" y="71" text-anchor="middle" class="val" fill="#0D5C56">35.4</text>
+          <rect x="584" y="127.4" width="30" height="182.6" fill="#C2410C"/>
+          <text x="599" y="119" text-anchor="middle" class="val" fill="#9A3412">28.1</text>
+          <text x="548" y="336" text-anchor="middle" class="label">静态网络消融</text>
+          <text x="548" y="355" text-anchor="middle" class="tick">p_rewire=0.0, noise=0.15</text>
+        </g>
+
+        <text x="350" y="392" text-anchor="middle" class="axis-title">各实验条件下的真值覆盖率（truth_in %）</text>
+      </svg>
+      <figcaption>数据来源：<code>exp_robustness_results.json</code>（每条件 8 种子 × 3 网格，<code>T=1500</code>，总耗时 116.27 秒）。</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>更新机制</th>
+            <th>低噪声 (0.05)</th>
+            <th>中噪声 (0.15)</th>
+            <th>高噪声 (0.30)</th>
+            <th>静态网络 (无重连)</th>
+            <th>核心行为机制</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="strong-cell"><code>both</code> (基线)</td>
+            <td class="num">27.3%</td>
+            <td class="num">31.6%</td>
+            <td class="num">20.6%</td>
+            <td class="num">20.3%</td>
+            <td>双向随机独立更新，高噪声或静态网下易陷于局部错误共识</td>
+          </tr>
+          <tr>
+            <td class="strong-cell"><code>coherence</code></td>
+            <td class="num">37.7%</td>
+            <td class="num">30.2%</td>
+            <td class="num">27.1%</td>
+            <td class="num">34.9%</td>
+            <td>无阈值强制同步，低噪声高效但高噪声下直接放大假信号</td>
+          </tr>
+          <tr>
+            <td class="strong-cell"><code>ev_of_only(0.25)</code></td>
+            <td class="num">34.6%</td>
+            <td class="num highlight-amber">20.8%</td>
+            <td class="num">26.8%</td>
+            <td class="num highlight-amber">28.1%</td>
+            <td>见证据即表态，动态重连下受邻居取关惩罚（静态网回升 +7.3pp）</td>
+          </tr>
+          <tr>
+            <td class="highlight-teal"><code>lazy_of_only(0.15)</code></td>
+            <td class="num">34.9%</td>
+            <td class="num highlight-teal">31.6%</td>
+            <td class="num highlight-teal">35.1%</td>
+            <td class="num highlight-teal">35.4%</td>
+            <td>禁用无证据 BA + 惰性单向追随，兼具低通滤波与防断连缓冲</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <blockquote class="pull">
+      真正健康的认识论架构从不强迫主体时时刻刻表里如一，也不允许社交压力反向重写底层信念；它允许表层保留温和的滞后与余地，只在偏差累积突破阈值时，由受过证据检验的底层信念单向校正外在态度。
+    </blockquote>
+  </section>
+
+  <!-- Section 4: Reproducibility & Code Inventory -->
+  <section class="span-12 sec rule-top">
+    <h2>可复现实验脚本与产物清单</h2>
+    <p>全部仿真均在沙盒内以纯 Python 标准库与 <code>matplotlib</code> 完成，采用固定随机种子集合与位掩码精确算子，可直接复跑验证：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>脚本文件</th>
+            <th>实验阶段</th>
+            <th>规模与关键输出</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>baseline_brod.py</code></td>
+            <td>基线复现与单元测试</td>
+            <td>255 状态位掩码仿真器，复现 S2/S3 结构分化</td>
+          </tr>
+          <tr>
+            <td><code>exp_lazy_ba.py</code></td>
+            <td>Exp 1–2：纯社交与扰动测试</td>
+            <td>280 场仿真，证伪 BA 主导假设，测得 <code>BA=0.2%</code>、<code>OF</code> 压零张力</td>
+          </tr>
+          <tr>
+            <td><code>exp_truth_grounding.py</code></td>
+            <td>Exp 3：真值与噪声证据接入</td>
+            <td>96 场仿真，发现 <code>lazy_both</code> 真值腰斩反例（<code>16.6%</code>）</td>
+          </tr>
+          <tr>
+            <td><code>exp_unidirectional_of.py</code></td>
+            <td>Exp 4：单向阈值 OF 对比</td>
+            <td>288 场双场景对比，验证禁用 BA 与过早表态断连惩罚</td>
+          </tr>
+          <tr>
+            <td><code>exp_robustness_and_plots.py</code></td>
+            <td>Exp 5：噪声与静态网络消融</td>
+            <td>72 场交叉消融 + <code>fig1</code>/<code>fig2</code> 出版级图表生成</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="span-12 sec rule-top">
+    <h2>References</h2>
+    <ol class="sources">
+      <li>Kataoka, S., Euzenat, J., &amp; Hasebe, K. (2026). <em>Coherent belief and opinion propagation produces more echo chambers: corrected version</em>. INRIA Research Report 9635 / AAMAS 2026. <a href="https://arxiv.org/pdf/2611.25879" target="_blank" rel="noopener noreferrer">https://arxiv.org/pdf/2611.25879</a></li>
+      <li>Euzenat, J. (2026). Companion rewiring &amp; cultural opinion–belief experiments (LNCS 16939). <a href="https://moex.inria.fr/~euzenat/JE-area.html" target="_blank" rel="noopener noreferrer">https://moex.inria.fr/~euzenat/JE-area.html</a></li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>

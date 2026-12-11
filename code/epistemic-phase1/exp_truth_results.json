@@ -1,0 +1,34 @@
+{
+  "both": {
+    "truth_contain": 0.31625,
+    "truth_prec": 0.3051041666666667,
+    "op_err": 0.2942515261369847,
+    "eo": 1.4583333333333333,
+    "eb_true": 0,
+    "eb_false": 0
+  },
+  "coherence": {
+    "truth_contain": 0.3016666666666667,
+    "truth_prec": 0.29043452380952384,
+    "op_err": 0.3333048662852373,
+    "eo": 0,
+    "eb_true": 0,
+    "eb_false": 0
+  },
+  "lazy_both": {
+    "truth_contain": 0.16583333333333333,
+    "truth_prec": 0.14868055555555557,
+    "op_err": 0.29655517615772403,
+    "eo": 1.4583333333333333,
+    "eb_true": 0,
+    "eb_false": 0
+  },
+  "challenge_gated": {
+    "truth_contain": 0.2075,
+    "truth_prec": 0.19802083333333334,
+    "op_err": 0.32799379708582654,
+    "eo": 0,
+    "eb_true": 0,
+    "eb_false": 0
+  }
+}
