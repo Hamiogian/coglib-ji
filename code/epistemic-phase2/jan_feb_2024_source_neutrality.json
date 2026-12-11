@@ -1,0 +1,66 @@
+{
+  "Aligned (|shift|<0.15)": {
+    "No URL": {
+      "n": 472,
+      "ingroup_NH": 12.2,
+      "outgroup_H": 18.4,
+      "bridging": 13.3
+    },
+    "Neutral URL (|dom_pol|<0.12)": {
+      "n": 982,
+      "ingroup_NH": 17.7,
+      "outgroup_H": 19.7,
+      "bridging": 17.0
+    },
+    "Moderate URL (0.12..0.25)": {
+      "n": 802,
+      "ingroup_NH": 19.6,
+      "outgroup_H": 16.3,
+      "bridging": 13.6
+    },
+    "Polarized URL (|dom_pol|>=0.25)": {
+      "n": 303,
+      "ingroup_NH": 14.9,
+      "outgroup_H": 9.8,
+      "bridging": 6.6
+    },
+    "Unrated/Long-tail URL": {
+      "n": 167,
+      "ingroup_NH": 24.0,
+      "outgroup_H": 24.7,
+      "bridging": 19.2
+    }
+  },
+  "Cross-camp (sign flip)": {
+    "No URL": {
+      "n": 190,
+      "ingroup_NH": 56.3,
+      "outgroup_H": 70.5,
+      "bridging": 41.6
+    },
+    "Neutral URL (|dom_pol|<0.12)": {
+      "n": 200,
+      "ingroup_NH": 45.7,
+      "outgroup_H": 61.1,
+      "bridging": 41.0
+    },
+    "Moderate URL (0.12..0.25)": {
+      "n": 113,
+      "ingroup_NH": 55.7,
+      "outgroup_H": 63.2,
+      "bridging": 34.5
+    },
+    "Polarized URL (|dom_pol|>=0.25)": {
+      "n": 21,
+      "ingroup_NH": 41.9,
+      "outgroup_H": 61.9,
+      "bridging": 38.1
+    },
+    "Unrated/Long-tail URL": {
+      "n": 47,
+      "ingroup_NH": 51.9,
+      "outgroup_H": 64.2,
+      "bridging": 42.6
+    }
+  }
+}

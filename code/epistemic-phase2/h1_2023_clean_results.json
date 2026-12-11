@@ -1,0 +1,170 @@
+{
+  "svd_top2": [
+    114.91,
+    70.43
+  ],
+  "svd1_neg_domains": [
+    [
+      "bls.gov",
+      -0.0071,
+      60
+    ],
+    [
+      "data.bls.gov",
+      -0.0062,
+      44
+    ],
+    [
+      "breitbart.com",
+      -0.0052,
+      41
+    ],
+    [
+      "mysuncoast.com",
+      -0.005,
+      30
+    ],
+    [
+      "standingforwomen.com",
+      -0.0048,
+      46
+    ],
+    [
+      "tesla.com",
+      -0.0047,
+      37
+    ]
+  ],
+  "svd1_pos_domains": [
+    [
+      "justice.gov",
+      0.0072,
+      82
+    ],
+    [
+      "nejm.org",
+      0.0074,
+      104
+    ],
+    [
+      "thelancet.com",
+      0.0077,
+      58
+    ],
+    [
+      "jamanetwork.com",
+      0.0084,
+      102
+    ],
+    [
+      "healthfeedback.org",
+      0.0084,
+      44
+    ],
+    [
+      "cochranelibrary.com",
+      0.0091,
+      55
+    ]
+  ],
+  "test_a_domain_shift": {
+    "Domain Aligned (|dom_shift| < 0.15)": {
+      "n": 1262,
+      "ingroup_NH": 13.0,
+      "outgroup_H": 22.0,
+      "bridging": 16.6
+    },
+    "Domain Moderate (0.15..0.35)": {
+      "n": 2024,
+      "ingroup_NH": 13.2,
+      "outgroup_H": 22.3,
+      "bridging": 16.1
+    },
+    "Domain Abrupt (|dom_shift| >= 0.35)": {
+      "n": 1154,
+      "ingroup_NH": 14.8,
+      "outgroup_H": 22.9,
+      "bridging": 19.4
+    },
+    "Domain Cross-camp (opposite sign, |dom_p|>=0.10)": {
+      "n": 594,
+      "ingroup_NH": 18.1,
+      "outgroup_H": 26.2,
+      "bridging": 19.7
+    }
+  },
+  "test_b_split_half": {
+    "Aligned (|shift| < 0.15)": {
+      "n": 2219,
+      "ingroup_NH": 11.7,
+      "outgroup_H": 15.8,
+      "bridging": 13.7
+    },
+    "Moderate (0.15..0.35)": {
+      "n": 1255,
+      "ingroup_NH": 16.6,
+      "outgroup_H": 26.0,
+      "bridging": 22.0
+    },
+    "Abrupt (|shift| >= 0.35)": {
+      "n": 472,
+      "ingroup_NH": 38.4,
+      "outgroup_H": 52.0,
+      "bridging": 28.0
+    },
+    "Cross-camp (sign flip)": {
+      "n": 429,
+      "ingroup_NH": 48.0,
+      "outgroup_H": 71.3,
+      "bridging": 38.7
+    }
+  },
+  "test_b2_url_interaction": {
+    "Aligned (|shift| < 0.15)": {
+      "n_no_url": 471,
+      "n_url": 1748,
+      "ingroup_NH_no_url": 19.8,
+      "ingroup_NH_url": 9.5,
+      "delta_NH_pp": -10.3,
+      "bridging_no_url": 17.4,
+      "bridging_url": 12.6,
+      "delta_bridging_pp": -4.8
+    },
+    "Moderate (0.15..0.35)": {
+      "n_no_url": 285,
+      "n_url": 970,
+      "ingroup_NH_no_url": 22.2,
+      "ingroup_NH_url": 14.9,
+      "delta_NH_pp": -7.3,
+      "bridging_no_url": 20.7,
+      "bridging_url": 22.4,
+      "delta_bridging_pp": 1.7
+    },
+    "Abrupt (|shift| >= 0.35)": {
+      "n_no_url": 138,
+      "n_url": 334,
+      "ingroup_NH_no_url": 47.8,
+      "ingroup_NH_url": 34.5,
+      "delta_NH_pp": -13.3,
+      "bridging_no_url": 18.8,
+      "bridging_url": 31.7,
+      "delta_bridging_pp": 12.9
+    },
+    "Cross-camp (sign flip)": {
+      "n_no_url": 111,
+      "n_url": 318,
+      "ingroup_NH_no_url": 62.4,
+      "ingroup_NH_url": 42.9,
+      "delta_NH_pp": -19.4,
+      "bridging_no_url": 26.1,
+      "bridging_url": 43.1,
+      "delta_bridging_pp": 17.0
+    }
+  },
+  "test_c_anonymity_spillover": {
+    "n_abrupt_apr_authors": 67,
+    "n_aligned_apr_authors": 86,
+    "mj_aligned_ingroup_NH_after_abrupt_apr": 13.5,
+    "mj_aligned_ingroup_NH_after_aligned_apr": 13.4
+  }
+}

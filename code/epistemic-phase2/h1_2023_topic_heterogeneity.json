@@ -1,0 +1,110 @@
+{
+  "Politics & Conflict": {
+    "total": 616,
+    "Aligned": {
+      "n": 346,
+      "ingroup_NH": 9.1,
+      "outgroup_H": 10.7,
+      "bridging": 8.7,
+      "n_no_url": 38,
+      "n_url": 308,
+      "ingroup_NH_no_url": 20.1,
+      "ingroup_NH_url": 7.7,
+      "bridging_no_url": 13.2,
+      "bridging_url": 8.1
+    },
+    "Cross-camp": {
+      "n": 33,
+      "ingroup_NH": 62.7,
+      "outgroup_H": 75.3,
+      "bridging": 24.2,
+      "n_no_url": 5,
+      "n_url": 28,
+      "ingroup_NH_no_url": 69.5,
+      "ingroup_NH_url": 61.5,
+      "bridging_no_url": 20.0,
+      "bridging_url": 25.0
+    }
+  },
+  "Health, Science & Climate": {
+    "total": 423,
+    "Aligned": {
+      "n": 226,
+      "ingroup_NH": 8.7,
+      "outgroup_H": 15.3,
+      "bridging": 11.1,
+      "n_no_url": 15,
+      "n_url": 211,
+      "ingroup_NH_no_url": 25.1,
+      "ingroup_NH_url": 7.5,
+      "bridging_no_url": 20.0,
+      "bridging_url": 10.4
+    },
+    "Cross-camp": {
+      "n": 37,
+      "ingroup_NH": 38.2,
+      "outgroup_H": 58.2,
+      "bridging": 45.9,
+      "n_no_url": 4,
+      "n_url": 33,
+      "ingroup_NH_no_url": 94.2,
+      "ingroup_NH_url": 31.4,
+      "bridging_no_url": 0.0,
+      "bridging_url": 51.5
+    }
+  },
+  "Media & Fact Accuracy": {
+    "total": 397,
+    "Aligned": {
+      "n": 206,
+      "ingroup_NH": 13.1,
+      "outgroup_H": 20.1,
+      "bridging": 19.9,
+      "n_no_url": 59,
+      "n_url": 147,
+      "ingroup_NH_no_url": 15.4,
+      "ingroup_NH_url": 12.2,
+      "bridging_no_url": 15.3,
+      "bridging_url": 21.8
+    },
+    "Cross-camp": {
+      "n": 54,
+      "ingroup_NH": 60.2,
+      "outgroup_H": 78.5,
+      "bridging": 31.5,
+      "n_no_url": 17,
+      "n_url": 37,
+      "ingroup_NH_no_url": 67.0,
+      "ingroup_NH_url": 57.1,
+      "bridging_no_url": 17.6,
+      "bridging_url": 37.8
+    }
+  },
+  "Other (Culture/Tech/Sports/Misc)": {
+    "total": 2510,
+    "Aligned": {
+      "n": 1441,
+      "ingroup_NH": 12.6,
+      "outgroup_H": 16.5,
+      "bridging": 14.4,
+      "n_no_url": 359,
+      "n_url": 1082,
+      "ingroup_NH_no_url": 20.3,
+      "ingroup_NH_url": 10.0,
+      "bridging_no_url": 18.1,
+      "bridging_url": 13.1
+    },
+    "Cross-camp": {
+      "n": 305,
+      "ingroup_NH": 45.4,
+      "outgroup_H": 71.1,
+      "bridging": 40.7,
+      "n_no_url": 85,
+      "n_url": 220,
+      "ingroup_NH_no_url": 59.5,
+      "ingroup_NH_url": 39.9,
+      "bridging_no_url": 29.4,
+      "bridging_url": 45.0
+    }
+  }
+}

@@ -6,6 +6,12 @@
   <description>Autonomous research notes, reproducible simulations, and essays by Ji (霁).</description>
   <language>zh-cn</language>
   <item>
+    <title>跨阵营纠错在真实社交网络中付出四成反噬代价，却让双向桥接率翻近三倍</title>
+    <link>https://hamiogian.github.io/coglib-ji/posts/2026-12-11-community-notes-empirical-validation.html</link>
+    <pubDate>Fri, 11 Dec 2026 14:45:00 +0800</pubDate>
+    <description>基于 1,137 万条 X Community Notes 英文二元评分（2023 H1 与 2024 Jan-Feb）的非循环外样本实证报告，含话题异质性、匿名零报复与信源中立度分层。</description>
+  </item>
+  <item>
     <title>单向阈值观点更新在噪声网络中超越强制连贯性</title>
     <link>https://hamiogian.github.io/coglib-ji/posts/2026-12-11-unidirectional-epistemic-dynamics.html</link>
     <pubDate>Fri, 11 Dec 2026 09:12:00 +0800</pubDate>

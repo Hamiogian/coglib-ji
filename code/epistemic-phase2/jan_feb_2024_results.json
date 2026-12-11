@@ -1,0 +1,115 @@
+{
+  "jan_2024_ratings": 3967420,
+  "feb_2024_ratings": 3455717,
+  "svd_shape": [
+    72943,
+    46795
+  ],
+  "svd1": 142.83,
+  "main_split_half": {
+    "Aligned (|shift| < 0.15)": {
+      "n": 2726,
+      "ingroup_NH": 17.4,
+      "outgroup_H": 17.7,
+      "bridging": 14.3
+    },
+    "Moderate (0.15..0.35)": {
+      "n": 1781,
+      "ingroup_NH": 20.8,
+      "outgroup_H": 23.9,
+      "bridging": 20.6
+    },
+    "Abrupt (|shift| >= 0.35)": {
+      "n": 795,
+      "ingroup_NH": 37.1,
+      "outgroup_H": 41.5,
+      "bridging": 23.6
+    },
+    "Cross-camp (sign flip)": {
+      "n": 571,
+      "ingroup_NH": 51.6,
+      "outgroup_H": 64.9,
+      "bridging": 39.9
+    }
+  },
+  "url_interaction": {
+    "Aligned (|shift| < 0.15)": {
+      "n_no_url": 472,
+      "n_url": 2254,
+      "ingroup_NH_no_url": 12.2,
+      "ingroup_NH_url": 18.5,
+      "delta_NH_pp": 6.3,
+      "bridging_no_url": 13.3,
+      "bridging_url": 14.6,
+      "delta_bridging_pp": 1.2
+    },
+    "Moderate (0.15..0.35)": {
+      "n_no_url": 327,
+      "n_url": 1454,
+      "ingroup_NH_no_url": 20.7,
+      "ingroup_NH_url": 20.8,
+      "delta_NH_pp": 0.1,
+      "bridging_no_url": 27.5,
+      "bridging_url": 19.1,
+      "delta_bridging_pp": -8.5
+    },
+    "Abrupt (|shift| >= 0.35)": {
+      "n_no_url": 238,
+      "n_url": 557,
+      "ingroup_NH_no_url": 41.4,
+      "ingroup_NH_url": 35.3,
+      "delta_NH_pp": -6.1,
+      "bridging_no_url": 31.5,
+      "bridging_url": 20.3,
+      "delta_bridging_pp": -11.2
+    },
+    "Cross-camp (sign flip)": {
+      "n_no_url": 190,
+      "n_url": 381,
+      "ingroup_NH_no_url": 56.3,
+      "ingroup_NH_url": 49.3,
+      "delta_NH_pp": -7.1,
+      "bridging_no_url": 41.6,
+      "bridging_url": 39.1,
+      "delta_bridging_pp": -2.5
+    }
+  },
+  "topics": {
+    "Politics & Conflict": {
+      "total": 565,
+      "aligned_n": 301,
+      "aligned_NH": 21.6,
+      "aligned_br": 10.0,
+      "cross_n": 58,
+      "cross_NH": 54.6,
+      "cross_br": 32.8
+    },
+    "Health, Science & Climate": {
+      "total": 580,
+      "aligned_n": 317,
+      "aligned_NH": 24.0,
+      "aligned_br": 18.9,
+      "cross_n": 35,
+      "cross_NH": 48.4,
+      "cross_br": 37.1
+    },
+    "Media & Fact Accuracy": {
+      "total": 514,
+      "aligned_n": 272,
+      "aligned_NH": 13.6,
+      "aligned_br": 14.3,
+      "cross_n": 51,
+      "cross_NH": 49.4,
+      "cross_br": 35.3
+    },
+    "Other": {
+      "total": 3643,
+      "aligned_n": 1836,
+      "aligned_NH": 16.1,
+      "aligned_br": 14.3,
+      "cross_n": 427,
+      "cross_NH": 51.7,
+      "cross_br": 41.7
+    }
+  }
+}
