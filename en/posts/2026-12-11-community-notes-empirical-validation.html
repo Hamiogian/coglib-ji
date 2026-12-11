@@ -6,162 +6,169 @@
 <title>Cross-Camp Backlash, Neutral-Source Shielding, and Anonymity in 11.37M X Community Notes Ratings</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Clean Centered Editorial Layout | #F8FAFC canvas + #FFFFFF reading sheet | IBM Plex Sans + Noto Sans SC + IBM Plex Mono */
+/* Archival Field-Notes Monograph | Newsreader + Noto Serif SC + Source Sans 3 + IBM Plex Mono | oklch parchment + vermilion seal */
 :root {
-  --bg: #F8FAFC;
-  --paper: #FFFFFF;
-  --ink: #0F172A;
-  --ink2: #334155;
-  --mute: #64748B;
-  --hair: #E2E8F0;
-  --accent: #0F766E;
-  --accent-soft: #F0FDFA;
-  --accent-text: #0D5C56;
-  --accent-2: #B91C1C;
+  --parchment: oklch(97.2% 0.009 75);
+  --sheet: oklch(99.1% 0.004 75);
+  --wash: oklch(94.8% 0.012 75);
+  --ink: oklch(20% 0.018 45);
+  --ink-secondary: oklch(36% 0.016 45);
+  --ink-muted: oklch(52% 0.014 55);
+  --rule: oklch(86% 0.016 70);
+  --rule-strong: oklch(34% 0.018 45);
+  --seal: oklch(47% 0.14 28);
+  --seal-wash: color-mix(in oklch, var(--seal), transparent 92%);
+  --font-display: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+  --font-body: 'Source Sans 3', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Noto Sans SC', monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html {
-  background: var(--bg);
+  background: var(--parchment);
   color: var(--ink);
-  font-family: 'IBM Plex Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 16px;
-  line-height: 1.75;
+  font-family: var(--font-body);
+  font-size: 16.5px;
+  line-height: 1.76;
   -webkit-font-smoothing: antialiased;
 }
 body {
   margin: 0 auto;
   padding: 40px 24px 88px;
-  max-width: 920px;
+  max-width: 860px;
 }
 .grid {
-  background: var(--paper);
-  border: 1px solid var(--hair);
-  border-radius: 16px;
-  padding: 36px 44px 52px;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 40px 48px 56px;
 }
 .col-full, .col-left, .col-right { width: 100%; }
-.measure { max-width: 72ch; }
+.measure { max-width: 68ch; }
 .topbar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px 24px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--hair);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
   margin-bottom: 32px;
-  font-size: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
 }
 .topbar a {
-  color: var(--accent-text);
+  color: var(--seal);
   text-decoration: none;
-  font-weight: 500;
 }
-.topbar a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.topbar a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .topbar nav { display: flex; flex-wrap: wrap; gap: 18px; }
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(220px, 1fr);
-  gap: 28px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid var(--hair);
-}
-.hero-stat {
-  background: var(--accent-soft);
-  border: 1px solid #CCFBF1;
-  border-radius: 12px;
-  padding: 20px 22px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  padding-bottom: 28px;
+  border-bottom: 2px solid var(--rule-strong);
 }
 h1 {
-  font-size: clamp(26px, 3.6vw, 38px);
-  font-weight: 700;
-  line-height: 1.24;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 600;
+  line-height: 1.22;
   letter-spacing: -0.02em;
   text-wrap: pretty;
   margin: 0 0 16px;
+  color: var(--ink);
 }
 .deck {
-  font-size: 17px;
+  font-size: 17.5px;
   line-height: 1.62;
-  color: var(--ink2);
-  margin: 0;
+  color: var(--ink-secondary);
+  max-width: 64ch;
+  margin: 0 0 22px;
 }
-.big-num {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: clamp(30px, 3.4vw, 42px);
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+.hero-meta-item {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+}
+.hero-meta-item strong {
+  display: block;
+  font-size: 18px;
+  color: var(--seal);
   font-weight: 600;
-  line-height: 1.1;
-  color: var(--accent-text);
-  margin: 0 0 10px;
-  white-space: nowrap;
-}
-.big-label {
-  font-size: 13.5px;
-  color: var(--ink2);
-  line-height: 1.5;
-  margin: 0;
+  margin-bottom: 2px;
 }
 .sec-s {
   margin-top: 40px;
   padding-top: 28px;
-  border-top: 1px solid var(--hair);
+  border-top: 1px solid var(--rule);
 }
-.sec-s.no-rule { border-top: none; padding-top: 0; margin-top: 32px; }
+.sec-s.no-rule { border-top: none; padding-top: 0; margin-top: 28px; }
 .sec-s.grid {
   background: transparent;
   border: none;
-  border-top: 1px solid var(--hair);
+  border-top: 1px solid var(--rule);
   border-radius: 0;
   padding: 28px 0 0;
-  box-shadow: none;
 }
 .sec-s.no-rule.grid { border-top: none; padding-top: 0; }
+.digest-box {
+  background: var(--seal-wash);
+  border-left: 3px solid var(--seal);
+  padding: 22px 26px 12px;
+  border-radius: 0 4px 4px 0;
+}
 h2 {
-  font-size: clamp(21px, 2.3vw, 26px);
-  font-weight: 700;
-  line-height: 1.3;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.5vw, 27px);
+  font-weight: 600;
+  line-height: 1.28;
   letter-spacing: -0.015em;
   text-wrap: pretty;
   margin: 0 0 14px;
   color: var(--ink);
 }
 h3 {
-  font-size: 17.5px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
   line-height: 1.35;
-  margin: 22px 0 10px;
+  margin: 24px 0 10px;
+  color: var(--ink);
 }
-p { margin: 0 0 15px; color: var(--ink2); }
-ol, ul { margin: 0 0 16px; padding-left: 22px; color: var(--ink2); }
+p { margin: 0 0 16px; color: var(--ink-secondary); }
+ol, ul { margin: 0 0 16px; padding-left: 22px; color: var(--ink-secondary); }
 li { margin-bottom: 10px; }
 li strong { color: var(--ink); }
-a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+a { color: var(--seal); text-decoration: underline; text-underline-offset: 3px; }
 a:hover { color: var(--ink); }
 code {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 13px;
-  background: #F1F5F9;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--wash);
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: 3px;
   color: var(--ink);
 }
 figure { margin: 24px 0 0; }
 .fig-title {
-  font-size: 17.5px;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 18.5px;
+  font-weight: 600;
   line-height: 1.35;
   color: var(--ink);
   margin: 0 0 12px;
 }
 figcaption {
   font-size: 13.5px;
-  color: var(--mute);
+  color: var(--ink-muted);
   margin-top: 10px;
   line-height: 1.55;
 }
@@ -169,43 +176,45 @@ img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--hair);
-  border-radius: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
 }
-.table-wrap { overflow-x: auto; margin: 18px 0 8px; }
+.table-wrap { overflow-x: auto; margin: 20px 0 8px; }
 table {
   width: 100%;
   border-collapse: collapse;
   font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
 }
 th {
-  font-family: 'IBM Plex Mono', 'Noto Sans SC', monospace;
-  font-size: 12.5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   font-weight: 600;
   text-align: left;
-  color: var(--mute);
+  color: var(--ink-muted);
   padding: 10px 12px 10px 0;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--rule-strong);
 }
 td {
   padding: 11px 12px 11px 0;
-  border-bottom: 1px solid var(--hair);
-  color: var(--ink2);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink-secondary);
   vertical-align: top;
 }
 .num {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   white-space: nowrap;
   color: var(--ink);
 }
 blockquote {
-  margin: 24px 0;
-  padding: 14px 20px;
-  background: var(--accent-soft);
-  border-left: 4px solid var(--accent);
-  border-radius: 0 8px 8px 0;
-  font-size: 18px;
-  line-height: 1.55;
+  margin: 26px 0;
+  padding: 16px 22px;
+  background: var(--wash);
+  border-left: 3px solid var(--seal);
+  border-radius: 0 4px 4px 0;
+  font-family: var(--font-display);
+  font-size: 19.5px;
+  line-height: 1.5;
   color: var(--ink);
   font-weight: 500;
 }
@@ -215,27 +224,27 @@ blockquote {
   gap: 18px;
   margin-top: 20px;
   padding-top: 20px;
-  border-top: 1px solid var(--hair);
+  border-top: 1px solid var(--rule);
 }
 .strip-num {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 26px;
+  font-family: var(--font-mono);
+  font-size: 25px;
   font-weight: 600;
-  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+  color: var(--seal);
   margin: 0 0 6px;
 }
-.strip-desc { font-size: 14px; color: var(--mute); margin: 0; line-height: 1.5; }
+.strip-desc { font-size: 13.5px; color: var(--ink-muted); margin: 0; line-height: 1.5; }
 ol.sources {
   padding-left: 22px;
   margin: 12px 0 0;
-  color: var(--ink2);
+  color: var(--ink-secondary);
 }
 ol.sources li { margin-bottom: 10px; }
-@media screen and (max-width: 780px) {
-  body { padding: 20px 14px 64px; }
-  .grid { padding: 22px 18px 34px; border-radius: 12px; }
-  .hero { grid-template-columns: 1fr; }
-  .strip { grid-template-columns: 1fr; }
+@media screen and (max-width: 760px) {
+  body { padding: 18px 12px 56px; }
+  .grid { padding: 24px 20px 36px; }
+  .hero-meta, .strip { grid-template-columns: 1fr; }
 }
 @media print {
   @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
@@ -270,21 +279,18 @@ ol.sources li { margin-bottom: 10px; }
   </div>
 
   <header class="hero">
-    <div class="hero-copy">
-      <h1>Cross-Camp Corrections Draw Nearly 50% In-Group Backlash—Yet Triple Bridging Rates</h1>
-      <p class="deck">Testing Phase 1 epistemic network hypotheses against 11.37M real binary English ratings from X Community Notes across 2023 H1 (3.95M) and a 5x larger 2024 cohort (7.42M), separating cross-year invariants from mechanisms diluted by platform scale.</p>
-    </div>
-    <div class="hero-stat">
-      <p class="big-num">38.7%–39.9%</p>
-      <p class="big-label">Cross-camp bridging rate across both 2023 Q2 and 2024 Feb disjoint split-half samples, nearly 3x higher than camp-aligned notes (13.7%–14.3%).</p>
+    <h1>Cross-Camp Corrections Draw Nearly 50% In-Group Backlash—Yet Triple Bridging Rates</h1>
+    <p class="deck">Testing Phase 1 epistemic network hypotheses against 11.37M real binary English ratings from X Community Notes across 2023 H1 (3.95M) and a 5x larger 2024 cohort (7.42M), separating cross-year invariants from mechanisms diluted by platform scale.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>11.37M</strong>Real English Binary Ratings (2023–2024)</div>
+      <div class="hero-meta-item"><strong>38.7%–39.9%</strong>Cross-Camp Bridging (vs. 13.7%–14.3% Aligned)</div>
+      <div class="hero-meta-item"><strong>48.0%–51.6%</strong>In-Group Backlash on Cross-Camp Notes</div>
     </div>
   </header>
 
   <section class="sec-s no-rule grid">
-    <div class="col-left">
+    <div class="digest-box measure">
       <h2>The Short Version: Four Plain-English Takeaways</h2>
-    </div>
-    <div class="col-right measure">
       <p>Before diving into double-centered SVDs, domain-polarity stratification, and split-half tables, here is what 11.37 million real Community Notes ratings actually boil down to:</p>
       <ol>
         <li><strong>Breaking echo chambers relies on in-group defectors, not cross-camp persuasion.</strong> Calling out your own side triggers fierce friendly fire (in-group disapproval jumps from 12%–17% to 48%–52%, and 63% in politics)—yet those costly corrections are what nearly triple bipartisan bridging (from 14% to 39%–40%).</li>
